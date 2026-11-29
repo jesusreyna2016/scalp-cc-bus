@@ -3,7 +3,37 @@
 Señal: un iFVG bajista ya formado (`kind=RETEST`, `side=SHORT`).
 Prioridad 1. Lo reescribe el agente cada corrida; el histórico se acumula abajo.
 
-## Sección viva  (última revisión: 2026-11-22 · n: 76412)
+## Sección viva  (última revisión: 2026-11-29 · n: 85381)
+
+### Nota 2026-11-29 (domingo, REVISIÓN SEMANAL 2026-week-48)
+**Veredicto global SHORT: TOMAR-FILTRADA.** `15m`, `29m` y `5m` sobreviven FDR10
+neto; `1m/2m/3m-SHORT` (el volumen más grande) NO sobreviven neto de costes.
+
+**Reglas condicionales (SI → ENTONCES), con n:**
+- SI `tf=15m` ENTONCES tomar — E[R] neto 0.155 CI90=[0.079,0.238] n=1386 (el
+  más fuerte de los 3 supervivientes SHORT).
+- SI `tf=29m` ENTONCES tomar — E[R] neto 0.118 CI90=[0.044,0.199] n=711; esta
+  semana (W48) WR=53.3%, recuperación tras W47 flojo, aunque el gate de
+  ejecución objetivo sigue siendo el lado LONG, no éste.
+- SI `tf=5m` ENTONCES tomar — E[R] neto 0.072 CI90=[0.029,0.117] n=4446.
+- SI `tf∈{1m,2m,3m}` ENTONCES tomar SOLO filtrado por calidad (no A+); el
+  agregado no sobrevive FDR neto (n>3000 cada uno, E[R] neto negativo).
+- SI gestión = escalera+parciales Y `tf∈{15m,29m}` ENTONCES **NO** usar la
+  escalera: igual que en LONG, `managed_vs_naive` da delta NEGATIVO (29m:
+  -0.222 n=711; 15m: -0.149 n=1386) — conviene la señal cruda. SI `tf=5m`
+  ENTONCES delta levemente negativo (-0.023 n=4445), casi neutro. SI
+  `tf∈{1m,2m}` ENTONCES la escalera SÍ gana (+0.091 a +0.113, n grande).
+- SI SL=mecha del retest (activo desde 2026-09-26) Y `tf∈{1m,2m,3m}` ENTONCES
+  el SL de 3 capas es mejor (pierde -0.051 a -0.08 R neto, CI90 no cruza cero,
+  n=3115-9959) — misma propuesta de acotar alcance que en LONG
+  (`experiments.json→sl-basis-retest-narrow-2026-11-22`, "cambio del mes" de
+  `reviews/2026-week-48.md`). SI `tf∈{5m,15m,29m}` ENTONCES sin evidencia clara
+  en ninguna dirección para el lado SHORT (CI90 cruza cero en los tres) — no
+  tocar, a diferencia de LONG donde 15m sí confirma ganar.
+
+**Causa de SL dominante (bus completo): stop-en-el-minimo** (41.5% esta
+semana, 4ª semana seguida como causa #1). Sin novedad en `aligned-shift` ni en
+`sl-inv-fvg-candle1` (no aplica, es INV). Huérfanos=66, sin cambio.
 
 ### Nota 2026-11-22 (domingo, REVISIÓN SEMANAL 2026-week-47)
 **Misma corrección que `buy-retest.md`: el SL=mecha-del-retest aplicado

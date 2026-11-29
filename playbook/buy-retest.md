@@ -3,7 +3,45 @@
 Señal: el precio vuelve a tocar un iFVG alcista ya formado (`kind=RETEST`, `side=LONG`).
 Prioridad 1. Lo reescribe el agente cada corrida; el histórico se acumula abajo.
 
-## Sección viva  (última revisión: 2026-11-22 · n: 76412)
+## Sección viva  (última revisión: 2026-11-29 · n: 85381)
+
+### Nota 2026-11-29 (domingo, REVISIÓN SEMANAL 2026-week-48)
+**Veredicto global LONG: TOMAR-FILTRADA.** Solo `15m` y `29m` sobreviven FDR10 neto
+(`survives_fdr10`); `1m/2m/3m-LONG` (el volumen más grande) NO sobreviven neto de
+costes — tomar ahí solo con gestión de costes muy ajustada o no tomar.
+
+**Reglas condicionales (SI → ENTONCES), con n:**
+- SI `tf=29m` ENTONCES tomar — único segmento con E[R] neto confirmado más alto
+  (0.237 CI90=[0.124,0.356] n=685) y además es el segmento del gate de ejecución.
+  Esta semana (W48) se recuperó con fuerza tras un W47 flojo: n=178, WR=55.1%,
+  PF neto=1.61 — pero el gate exige 3 semanas CERRADAS seguidas y la racha se
+  reinició en W48 (van 1 de 3 tras el fallo de W47).
+- SI `tf=15m` ENTONCES tomar — E[R] neto 0.087 CI90=[0.027,0.156] n=1635.
+- SI `tf∈{1m,2m,3m}` ENTONCES tomar SOLO si se puede filtrar por calidad
+  (tier B/C, no A+; `aligned=0` si aparece) — el agregado del TF no sobrevive FDR
+  neto (E[R] neto negativo, n>9000 cada uno).
+- SI gestión = escalera+parciales Y `tf∈{15m,29m}` ENTONCES **NO** usar la
+  escalera: `managed_vs_naive` da delta NEGATIVO en ambos (29m: -0.296 n=685;
+  15m: -0.232 n=1635) — en estos dos TF conviene la señal cruda (1 contrato,
+  primer toque), no la gestión por defecto. SI `tf∈{1m,2m}` ENTONCES la escalera
+  SÍ gana (+0.099 a +0.113, n grande).
+- SI SL=mecha del retest (cambio activo desde 2026-09-26) Y `tf∈{1m,2m,3m}`
+  ENTONCES el SL de 3 capas sigue siendo mejor (pierde -0.042 a -0.151 R neto,
+  todos con CI90 que no cruza cero, n=3519-9812) — propuesta formal de acotar
+  el alcance en `experiments.json→sl-basis-retest-narrow-2026-11-22`
+  (`reviews/2026-week-48.md`, "cambio del mes"). SI `tf=15m` ENTONCES el SL de
+  mecha SÍ gana (+0.139 CI90=[0.081,0.201] n=1491, mantener). SI `tf=29m`
+  ENTONCES sin evidencia en ninguna dirección (CI90 cruza cero, n=644) — no tocar.
+
+**Causa de SL dominante (bus completo, 4 semanas seguidas desde W45):
+stop-en-el-minimo** (41.5% de las pérdidas esta semana) — el precio toca el
+mínimo justo antes de girar; es exactamente lo que el cambio de SL estructural
+busca evitar.
+
+**Sin novedad**: `sl-inv-fvg-candle1-2026-11-21` no aplica a este playbook (es
+INV). `aligned-shift-detected-2026-10-26` sigue sin confirmar (34 días), sin
+cambio de conclusión (aligned=0 sigue rindiendo mejor). Huérfanos=66, igual que
+la semana pasada.
 
 ### Nota 2026-11-22 (domingo, REVISIÓN SEMANAL 2026-week-47)
 **Corrección importante sobre el SL=mecha-del-retest aplicado desde 2026-09-26.**

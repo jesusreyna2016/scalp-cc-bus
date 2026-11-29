@@ -3,7 +3,27 @@
 Señal: un FVG bajista que se invierte al alza (`kind=INV`, `side=LONG`).
 Prioridad 2 (monitoreo). Lo reescribe el agente cada corrida; el histórico se acumula abajo.
 
-## Sección viva  (última revisión: 2026-11-22 · n: 76412 bus / ver n propio abajo)
+## Sección viva  (última revisión: 2026-11-29 · n: 85381 bus / ver n propio abajo)
+
+### Nota 2026-11-29 (domingo, REVISIÓN SEMANAL 2026-week-48)
+**Veredicto global: EVITAR.** Ningún segmento INV/LONG sobrevive FDR10 neto
+esta semana (ni siquiera al filo). `1m` es el único TF con volumen (n=632)
+pero sigue sin ventaja neta confirmada; `2m` (n=231), `5m` (n=80), `3m`
+(n=54), `15m`/`29m` (n<15 cada uno) son monitoreo puro por muestra chica o
+ausencia de edge.
+
+**Reglas condicionales:**
+- SI `tf=1m` ENTONCES solo monitoreo — es el único con muestra decente pero
+  ningún corte (tier/killzone/aligned) lo saca de "sin ventaja neta" esta
+  semana.
+- SI cualquier otro `tf` ENTONCES muestra insuficiente para proponer nada
+  (n<100 en todos).
+- SI SL = vela 1 del FVG ENTONCES **NO aplicar** — mismo cierre que en
+  `sell-ifvg.md`: `sl-inv-fvg-candle1-2026-11-21` sigue `rejected` (tercera
+  lectura, delta_net=-0.187 CI90=[-0.293,-0.09] n=1222 agregando LONG+SHORT).
+  Mantener SL de 3 capas.
+
+Sin hallazgo nuevo específico de este playbook esta semana.
 
 ### Nota 2026-11-22 (domingo, REVISIÓN SEMANAL 2026-week-47)
 **Cierra la pregunta sobre SL=vela-1 del FVG en INV.** La alerta del

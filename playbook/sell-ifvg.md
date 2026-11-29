@@ -3,7 +3,27 @@
 Señal: un FVG alcista que se invierte a la baja (`kind=INV`, `side=SHORT`).
 Prioridad 2 (monitoreo). Lo reescribe el agente cada corrida; el histórico se acumula abajo.
 
-## Sección viva  (última revisión: 2026-11-22 · n: 76412 bus / ver n propio abajo)
+## Sección viva  (última revisión: 2026-11-29 · n: 85381 bus / ver n propio abajo)
+
+### Nota 2026-11-29 (domingo, REVISIÓN SEMANAL 2026-week-48)
+**Veredicto global: EVITAR salvo filtro estrecho.** Ningún segmento INV/SHORT
+de volumen razonable sobrevive FDR10 neto. El único que sobrevive es
+`3m/INV/SHORT` (n=38 bruto / n=37 en significancia, E[R] neto 0.184
+CI90=[0.039,0.324]) — muestra todavía chica (apenas sobre el mínimo de n=20
+de la política), se trata como **TOMAR-EXPERIMENTAL**, no como regla firme.
+Todo el resto (`1m` n=518, `2m` n=184, `5m` n=60, `15m` n=8, `29m` n=6) no
+tiene muestra suficiente o no sobrevive FDR — monitoreo, no acción.
+
+**Reglas condicionales:**
+- SI `tf=3m` ENTONCES tomar, experimental, vigilar hasta n≥40 post-confirmación.
+- SI `tf∈{1m,2m,5m}` ENTONCES solo monitoreo, sin ventaja neta confirmada.
+- SI `tf∈{15m,29m}` ENTONCES muestra demasiado chica (n<10) para decidir nada.
+- SI SL = vela 1 del FVG ENTONCES **NO aplicar** — `sl-inv-fvg-candle1-2026-11-21`
+  sigue `rejected` (tercera lectura hoy: delta_net=-0.187 CI90=[-0.293,-0.09]
+  n=1222, pierde vs 3 capas). Mantener el SL de 3 capas en INV.
+
+Sin cambio de causa de SL dominante ni de `aligned-shift` (no hay hallazgo
+nuevo específico de INV esta semana).
 
 ### Nota 2026-11-22 (domingo, REVISIÓN SEMANAL 2026-week-47)
 **Cierra la pregunta sobre SL=vela-1 del FVG en INV** (ver detalle en
