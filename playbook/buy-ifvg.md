@@ -3,7 +3,20 @@
 Señal: un FVG bajista que se invierte al alza (`kind=INV`, `side=LONG`).
 Prioridad 2 (monitoreo). Lo reescribe el agente cada corrida; el histórico se acumula abajo.
 
-## Sección viva  (última revisión: 2026-11-22 · n: 76412 bus / ver n propio abajo)
+## Sección viva  (última revisión: 2026-12-06 · n: 89616 bus / ver n propio abajo)
+
+### Nota 2026-12-06 (domingo, REVISIÓN SEMANAL 2026-week-49)
+**Primera corrida en 7 días** (ver `buy-retest.md`/`sell-retest.md` para el
+detalle del hueco). Dato nuevo moderado en INV/LONG: 1m 537→608 (+71), 2m
+201→232 (+31), 3m 41→68 (+27), 5m 70→84 (+14), 15m 4→14 (+10). Sigue sin
+ningún TF de BUY INV con `survives_fdr10=true` NETO — veredicto sin
+cambio, prioridad 2 sin segmento fuerte propio: 1m E[R]neto=**-0.026**
+CI90=[-0.121,0.07] n=608; 2m E[R]neto=**-0.094** CI90=[-0.205,0.02]
+n=232; 3m E[R]neto=**-0.1** CI90=[-0.215,0.013] n=68; 5m
+E[R]neto=**0.049** CI90=[-0.116,0.205] n=84; 15m n=14 (muy chico,
+ignorar). `sl-inv-fvg-candle1-2026-11-21` sigue `rejected` — no tocar
+el SL en INV. Sin cambio en causas de SL ni en el cruce con Session
+Analyst de este segmento.
 
 ### Nota 2026-11-22 (domingo, REVISIÓN SEMANAL 2026-week-47)
 **Cierra la pregunta sobre SL=vela-1 del FVG en INV.** La alerta del

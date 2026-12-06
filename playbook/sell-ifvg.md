@@ -3,7 +3,23 @@
 Señal: un FVG alcista que se invierte a la baja (`kind=INV`, `side=SHORT`).
 Prioridad 2 (monitoreo). Lo reescribe el agente cada corrida; el histórico se acumula abajo.
 
-## Sección viva  (última revisión: 2026-11-22 · n: 76412 bus / ver n propio abajo)
+## Sección viva  (última revisión: 2026-12-06 · n: 89616 bus / ver n propio abajo)
+
+### Nota 2026-12-06 (domingo, REVISIÓN SEMANAL 2026-week-49)
+**Primera corrida en 7 días** (ver `buy-retest.md`/`sell-retest.md`).
+Dato nuevo moderado INV/SHORT: 1m 494 (antes no se citó explícito, ver
+`segment_significance`), 2m 179, 3m 49 (antes 31), 5m 64. **El candidato
+frágil de la semana pasada se revierte**: `3m/INV/SHORT`, que el 22-11
+certificaba NETO con n=31 apenas sobre el mínimo (E[R]neto=0.234
+CI90=[0.06,0.381]), hoy con n=49 (+18) ya **cruza cero**
+(E[R]neto=**0.081** CI90=[-0.069,0.214], `survives_fdr10=false`) — era
+exactamente el caso que la nota vieja pedía vigilar por "no ser ruido";
+con 18 pares más ya no certifica. Confirma la política de marcar
+experimental hasta 40+ muestras post-lectura: este candidato nunca pasó
+de 31 a 40 sin revertirse. `1m/INV/SHORT` sigue sin certificar neto
+(E[R]neto=**0.048** CI90=[-0.039,0.134] n=494). **Ningún TF de SELL INV
+tiene edge neto confirmado hoy** — playbook sin segmento fuerte propio.
+`sl-inv-fvg-candle1-2026-11-21` sigue `rejected`. Sin cambio de reglas.
 
 ### Nota 2026-11-22 (domingo, REVISIÓN SEMANAL 2026-week-47)
 **Cierra la pregunta sobre SL=vela-1 del FVG en INV** (ver detalle en

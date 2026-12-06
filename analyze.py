@@ -120,6 +120,36 @@ def data_freshness_check():
     return {"latest_raw_commit_at": latest_dt.isoformat(), "hours_since_latest_raw_file": hours,
              "source": "filename_fallback"}
 
+def tf_silence_check(pairs):
+    """Por tf, fecha del signal mas reciente (recvDt) y dias de hueco contra el
+    tf mas fresco del bus. data_freshness_check() solo mira si ENTRO algo nuevo
+    hoy a signals/outcomes en conjunto -- un tf completo puede apagarse (toggle
+    en TradingView, o un corte del pipeline especifico de ese grafico) mientras
+    el resto del bus sigue recibiendo dato todos los dias, y eso no dispara nada
+    ahi. No decide si el apagado es intencional (ej. Jesus pudo desactivar tf=1m
+    tras la regla EVITAR del playbook) o un fallo real -- eso lo narra el agente
+    LLM; esto solo mide el hueco por tf para que no se pierda en silencio."""
+    last_seen, total_n = {}, defaultdict(int)
+    for r in pairs:
+        tf = r.get("tf")
+        d = r.get("recvDt")
+        if tf is None:
+            continue
+        total_n[tf] += 1
+        if d is not None and (tf not in last_seen or d > last_seen[tf]):
+            last_seen[tf] = d
+    if not last_seen:
+        return {}
+    newest_overall = max(last_seen.values())
+    out = {}
+    for tf, d in last_seen.items():
+        out[f"{tf}m"] = {
+            "lastSignalDate": d.date().isoformat(),
+            "gapDaysVsFreshestTf": (newest_overall.date() - d.date()).days,
+            "totalN": total_n[tf],
+        }
+    return out
+
 def segment_n_regression_check(rep, prev_state):
     """Como file_integrity_check pero a nivel de AGREGADO, no de archivo crudo:
     vigila si el n de un segmento (by_tf_kind_side, by_kindside_aligned, o una
@@ -1624,6 +1654,14 @@ def material_alerts(rep, prev_state=None):
                  f"({hrs}h, fuente={fresh.get('source')}). Puede ser fin de semana/feriado (ver calendar.json) o "
                  f"un corte real de la cadena TradingView->Netlify->git -- confirmar contra el bus hermano "
                  f"(session-analyst-bus) antes de escalar a Jesus.")
+    tfs = rep.get("tf_silence", {}) or {}
+    for tf_label, v in sorted(tfs.items()):
+        if v.get("totalN", 0) >= 500 and v.get("gapDaysVsFreshestTf", 0) >= 5:
+            a.append(f"PIPELINE: tf={tf_label} sin ningun signal nuevo desde {v.get('lastSignalDate')} "
+                     f"({v['gapDaysVsFreshestTf']} dias de hueco vs el tf mas fresco del bus; "
+                     f"{v.get('totalN')} pares historicos en este tf). Confirmar con Jesus si apago este tf "
+                     f"a proposito en TradingView (ej. tras una regla EVITAR del playbook) o si es un corte "
+                     f"del pipeline especifico de ese grafico.")
     orph = t["orphan_outcomes"]
     prev_orph = (prev_state or {}).get("totals", {}).get("orphan_outcomes", orph)
     resolved = max(1, t.get("pairs_resolved", 0) + orph)
@@ -1967,6 +2005,7 @@ def main():
         "rr1_threshold_cut_oos": rr1_threshold_cut_oos(pairs),
         "sigid_integrity": sigid_collision_report(),
         "data_freshness": data_freshness_check(),
+        "tf_silence": tf_silence_check(pairs),
     }
     sa = sa_context()
     report["session_analyst"] = sa

@@ -3,7 +3,51 @@
 Señal: un iFVG bajista ya formado (`kind=RETEST`, `side=SHORT`).
 Prioridad 1. Lo reescribe el agente cada corrida; el histórico se acumula abajo.
 
-## Sección viva  (última revisión: 2026-11-22 · n: 76412)
+## Sección viva  (última revisión: 2026-12-06 · n: 89616)
+
+### Nota 2026-12-06 (domingo, REVISIÓN SEMANAL 2026-week-49)
+**Primera corrida en 7 días** (ver `buy-retest.md` para el detalle del
+hueco y el total de pares nuevos acumulados). `since_change` del
+SL=mecha-del-retest en SHORT (stop≥0.3 ATR, neto, IC90 días, n=60043
+desde el cambio, el doble que el 22-11): 1m delta_net=**-0.08**
+CI90=[-0.105,-0.057] n=9959 (PIERDE, confirmado); 2m delta_net=**-0.084**
+CI90=[-0.118,-0.05] n=4937 (PIERDE); 3m delta_net=**-0.05**
+CI90=[-0.084,-0.017] n=3595 (PIERDE, antes era más débil con menos
+dato); **5m delta_net=+0.037 CI90=[-0.004,0.079] n=3638 — SE DEBILITA A
+"SIN EVIDENCIA"** (el 22-11 certificaba GANA con CI90=[0.004,0.106]
+n=2781; con casi 1000 pares más el intervalo ya cruza cero) — primera
+reversión de certificación que se ve en este corte, vigilar 2-3
+lecturas más antes de descartarlo del todo, pero **no se puede seguir
+proponiendo "mantener SL estructural en 5m SHORT" con esta lectura**;
+15m delta_net=**+0.002** CI90=[-0.049,0.05] n=1431 (sigue sin evidencia,
+sin cambio); 29m delta_net=**+0.076** CI90=[-0.002,0.155] n=752 (sigue
+al filo, sin evidencia firme). **Se actualiza la propuesta
+`sl-basis-retest-narrow-2026-11-22`: acotar el SL estructural a
+"5m-LONG + 15m-LONG" solamente (se retira 5m-SHORT de la lista de
+"gana")** — ver `reviews/2026-week-49.md` y `buy-retest.md`.
+`segment_significance` NETO en SHORT hoy: 1m/2m PIERDEN con certeza
+(`survives_fdr10=false`, CI90 no cruza cero del lado negativo); 3m sin
+edge (cruza cero); **5m, 15m y 29m SHORT siguen `survives_fdr10=true`
+NETO** (5m n=4906 E[R]neto=0.073 CI90=[0.031,0.115]; 15m n=1554
+E[R]neto=0.147 CI90=[0.078,0.223]; 29m n=797 E[R]neto=0.121
+CI90=[0.048,0.205], instrument-specific) — el SL que se debilita es
+distinto del edge de ENTRADA en 5m SHORT, que sigue intacto; son dos
+mediciones distintas (gestión del stop vs E[R] de la señal). Gate:
+`15m/RETEST/SHORT` (n=1611, WR52.6%, E[R]neto=0.147, PFneto=1.32) es de
+los tres segmentos que cumplen el chequeo numérico agregado hoy (ver
+`buy-retest.md`) el más cerca de `weeklyStable3`: W46 falló
+(WR49.1%/PFneto1.06) pero W47 (WR58.0%/PFneto1.80) y W48
+(WR52.1%/PFneto1.32) sí cumplieron — **si W49 cierra hoy con WR≥50 y
+PFneto≥1.3 sería el primer segmento del bus en completar 3 semanas
+seguidas**, vigilar la próxima corrida. `gate.segment` oficial cambió a
+`10m/RETEST/SHORT` (n=187, chico). Ninguno `fullyReady=true` todavía.
+Resto sin cambio: `aligned=0` sigue rindiendo mejor que `aligned=1` en
+SHORT también (E[R]neto +0.038 vs -0.031, ver `buy-retest.md`, 42 días
+sin confirmar causa con Jesús); Session Analyst GO sigue siendo el peor
+veredicto con certeza (E[R]neto=-0.123 n=1741 en RETEST/SHORT, vs AVOID
++0.011 n=2377 — el único de los tres positivo en neto — y WAIT -0.044
+n=20557); causa de SL dominante sin cambio (`RR-bajo`≈`stop-en-el-
+minimo`, ver `buy-retest.md`).
 
 ### Nota 2026-11-22 (domingo, REVISIÓN SEMANAL 2026-week-47)
 **Misma corrección que `buy-retest.md`: el SL=mecha-del-retest aplicado
@@ -632,84 +676,92 @@ el emparejamiento: huérfanos estable en 45, pendientes en 0.
 
 ### Veredicto global
 **Razonado en NETO de costes — la tabla de gross de abajo es solo
-referencia.** 1m n=16993 E[R]neto=**-0.073** CI90net=[-0.105,-0.041]
+referencia.** 1m n=18034 E[R]neto=**-0.065** CI90net=[-0.098,-0.033]
 `survives_fdr10=false` — **PIERDE neto con certeza** (p_net_le_0≈1.0);
-2m n=7482 E[R]neto=**-0.062** CI90net=[-0.096,-0.027]
-`survives_fdr10=false` — **PIERDE neto** (p_net_le_0=0.998); 3m n=3329
-E[R]neto≈**0.019** CI90net=[-0.026,0.063] `survives_fdr10=false` — sin
-edge neto confirmado (cruza cero); **5m n=3916 E[R]neto=**0.064**
-CI90net=[0.012,0.115] `survives_fdr10=true`**; **15m n=1069
-E[R]neto=**0.168** CI90net=[0.076,0.259] `survives_fdr10=true`**;
-**29m n=566 E[R]neto=**0.154** CI90net=[0.066,0.242]
-`survives_fdr10=true`**. **5m, 15m y 29m SHORT son los tres TF con
-edge NETO real tras FDR** — distinto de LONG, donde sólo 29m
-sobrevive. Gross de referencia: 1m WR45.1% E[R]=0.036 PF=1.07; 2m
-WR47.5% E[R]=0.05 PF=1.1; 3m WR53.9% E[R]=0.133 PF=1.3; 5m WR49.7%
-E[R]=0.093 PF=1.2; 15m WR51.4% E[R]=0.192 PF=1.41; 29m WR52.3%
-E[R]=0.194 PF=1.43. `gate.segment` sigue en `29m/RETEST/LONG` — `29m/
-RETEST/SHORT` también tiene edge neto real por su cuenta (E[R]net
-0.154, PFneto ok) pero no es el segmento oficial del gate; ninguno de
-los dos tiene `fullyReady=true`. Escalera de ejecución: sigue en
-peldaño 1 (Sombra).
+2m n=8070 E[R]neto=**-0.062** CI90net=[-0.094,-0.033]
+`survives_fdr10=false` — **PIERDE neto**; 3m n=4724 E[R]neto≈**0.02**
+CI90net=[-0.019,0.06] `survives_fdr10=false` — sin edge neto confirmado
+(cruza cero); **5m n=4906 E[R]neto=0.073 CI90net=[0.031,0.115]
+`survives_fdr10=true`**; **15m n=1554 E[R]neto=0.147
+CI90net=[0.078,0.223] `survives_fdr10=true`**; **29m n=797
+E[R]neto=0.121 CI90net=[0.048,0.205] `survives_fdr10=true`**. **5m, 15m
+y 29m SHORT siguen siendo los tres TF con edge NETO real tras FDR** —
+distinto de LONG, donde ahora 5m/15m/29m TAMBIÉN certifican (ver
+`buy-retest.md`, cambio de hoy). Gross de referencia: 1m WR45.0%
+E[R]=0.021; 2m WR47.3% E[R]=0.041; 3m WR52.7% E[R]=0.106; 5m WR51.6%
+E[R]=0.133; 15m WR52.6% E[R]=0.189; 29m WR48.7% E[R]=0.198.
+`gate.segment` oficial cambió hoy a `10m/RETEST/SHORT` (n=187, chico,
+sin historial semanal) — `15m/RETEST/SHORT` (n=1611, WR52.6%,
+E[R]neto=0.147, PFneto=1.32) también cumple el chequeo numérico
+agregado y está a una semana de completar `weeklyStable3` (falla sólo
+W46, cumple W47 y W48 — ver Nota de hoy); `29m/RETEST/SHORT` también
+tiene edge neto real por su cuenta. Ninguno tiene `fullyReady=true`
+todavía. Escalera de ejecución: sigue en peldaño 1 (Sombra).
 
 ### Reglas condicionales (IF contexto ENTONCES acción)
 
 | # | SI | ENTONCES | n | efecto | confianza |
 |---|----|----------|---|--------|-----------|
-| 1 | `tf=1m` | **EVITAR — pierde neto con certeza estadística** | 16993 | E[R]neto=**-0.073** CI90net=[-0.105,-0.041] | alta |
-| 2 | `tf=2m` | **EVITAR — pierde neto con certeza estadística** | 7482 | E[R]neto=**-0.062** CI90net=[-0.096,-0.027] | alta |
-| 2b | `tf=3m` | sin edge neto confirmado — no hay base para tomar ni evitar | 3329 | E[R]neto≈**0.019** CI90net=[-0.026,0.063] | baja |
-| 3 | `tf=5m` (`survives_fdr10=true` NETO) | **TOMAR — edge neto real tras FDR, `cross_instrument=universal`** | 3916 | E[R]neto=**0.064** CI90net=[0.012,0.115] | alta |
-| 3b | `tf=15m` (`survives_fdr10=true` NETO, `cross_instrument=universal` — corrige la nota vieja que lo daba `instrument-specific`) | **TOMAR — edge neto real tras FDR** | 1069 | E[R]neto=**0.168** CI90net=[0.076,0.259] | alta |
-| 3c | `tf=29m` (`survives_fdr10=true` NETO, `instrument-specific`) | TOMAR — edge neto real, no generalizar a todos los símbolos | 566 | E[R]neto=**0.154** CI90net=[0.066,0.242] | alta la señal, moderada por instrument-specific |
-| 4 | `tier=A+` | **evitar** — WR muy bajo | 1527 | WR 23.8% E[R]=**0.063** PF=1.09 | alta |
-| 5 | `tier=B` vs `tier=C` | C sigue mejor | 10989 (B) / 12808 (C) | B E[R]=0.025 PF=1.05; C E[R]=**0.09** PF=1.2 | moderada |
+| 1 | `tf=1m` | **EVITAR — pierde neto con certeza estadística** | 18034 | E[R]neto=**-0.065** CI90net=[-0.098,-0.033] | alta |
+| 2 | `tf=2m` | **EVITAR — pierde neto con certeza estadística** | 8070 | E[R]neto=**-0.062** CI90net=[-0.094,-0.033] | alta |
+| 2b | `tf=3m` | sin edge neto confirmado — no hay base para tomar ni evitar | 4724 | E[R]neto≈**0.02** CI90net=[-0.019,0.06] | baja |
+| 3 | `tf=5m` (`survives_fdr10=true` NETO) | **TOMAR — edge neto real tras FDR, `cross_instrument=universal`** | 4906 | E[R]neto=**0.073** CI90net=[0.031,0.115] | alta |
+| 3b | `tf=15m` (`survives_fdr10=true` NETO, `cross_instrument=universal`) | **TOMAR — edge neto real tras FDR** | 1554 | E[R]neto=**0.147** CI90net=[0.078,0.223] | alta |
+| 3c | `tf=29m` (`survives_fdr10=true` NETO, `instrument-specific`) | TOMAR — edge neto real, no generalizar a todos los símbolos | 797 | E[R]neto=**0.121** CI90net=[0.048,0.205] | alta la señal, moderada por instrument-specific |
+| 4 | `tier=A+` | **evitar** — WR muy bajo | 2413 | WR 24.4% E[R]neto=**-0.045** PFneto=0.94 | alta |
+| 5 | `tier=B` vs `tier=C` | C mejor, única con E[R]neto ~breakeven | 16866 (B) / 20452 (C) | B E[R]neto=**-0.05**; C E[R]neto=**0.005** | moderada |
 | 6 | símbolo (`cross_instrument`) | ver filas 3/3b/3c — 5m/15m universal, 29m instrument-specific | — | — | moderada |
-| 7 | `sa_verdict=AVOID` o `WAIT` (Session Analyst, RETEST) | **TOMAR con preferencia ambos, `GO` sin ventaja** | 5569 (AVOID, bus) / 36993 (WAIT, bus) | AVOID E[R]=**0.076** CI90=[0.014,0.152]; WAIT E[R]=**0.071** CI90=[0.047,0.095] | alta |
+| 7 | `sa_verdict=AVOID` o `WAIT` (Session Analyst, RETEST/SHORT) | **preferir ambos sobre GO**: `AVOID` es el ÚNICO de los tres positivo en NETO; `GO` es estadísticamente el peor | 2377 (AVOID) / 20557 (WAIT) / 1741 (GO) | AVOID E[R]neto=**+0.011** (el único positivo); WAIT E[R]neto=**-0.044**; GO E[R]neto=**-0.123** (el más negativo) | alta para "GO es el peor"; moderada-alta para AVOID (único positivo, pero CI90net=[-0.105,0.041] cruza cero — no totalmente certero) |
 | 8 | subir `rr1` mínimo (candidato `sc_min_rr`) en SHORT | **cerrado `rejected_oos` desde 2026-10-09** — no reabrir sin evidencia nueva desde cero | — | ver `experiments.json` | cerrado |
-| 9 | `tf=15m/29m` + gestión con escalera/parciales | **evitar la escalera, usar mercado simple** — los dos TF siguen con `managed_vs_naive` muy negativo | 1069(15m)/566(29m) | delta: 15m=**-0.15**, 29m=**-0.243** | alta |
-| 10 | gate numérico puro | `29m/RETEST/SHORT` tiene edge neto real por su cuenta pero `gate.segment` sigue en `29m/RETEST/LONG`; `fullyReady=false` en ambos | 566 | E[R]neto=0.154 | alta el número, nula la confianza del gate completo |
-| 11 | `tf=5m` + gestión con escalera/parciales | leve negativo, usar mercado simple | 3915 | naive E[R]=0.121 vs managed E[R]=0.101, delta=**-0.02** | moderada |
-| 12 | SL=mecha-del-retest en `tf=1m/2m/3m` SHORT | **CONFIRMADO que PIERDE neto** — ver Nota 2026-11-22 y Gestión | 9185(1m)/4460(2m)/2524(3m) | delta_net 1m=**-0.086**, 2m=**-0.09**, 3m=**-0.064** | alta |
-| 13 | SL=mecha-del-retest en `tf=5m` SHORT | **CONFIRMADO que GANA neto** — mantener | 2781 | delta_net=**+0.055** CI90=[0.004,0.106] | alta |
-| 14 | SL=mecha-del-retest en `tf=15m/29m` SHORT | sin evidencia en ninguna dirección | 966(15m)/528(29m) | delta_net 15m=-0.016 (cruza cero), 29m=+0.047 (cruza cero) | baja |
+| 9 | `tf=15m/29m` + gestión con escalera/parciales | **evitar la escalera, usar mercado simple** — los dos TF siguen con `managed_vs_naive` muy negativo | 1554(15m)/797(29m) | delta: 15m=**-0.129**, 29m=**-0.196** | alta |
+| 10 | gate numérico puro | `15m/RETEST/SHORT` y `29m/RETEST/SHORT` tienen edge neto real por su cuenta pero `gate.segment` oficial es `10m/RETEST/SHORT`; `fullyReady=false` en los tres | 1611 / 797 | E[R]neto 0.147 / 0.121 | alta el número, nula la confianza del gate completo |
+| 11 | `tf=5m` + gestión con escalera/parciales | leve negativo, usar mercado simple | 4905 | naive E[R]=0.127 vs managed E[R]=0.106, delta=**-0.021** | moderada |
+| 12 | SL=mecha-del-retest en `tf=1m/2m/3m` SHORT | **CONFIRMADO que PIERDE neto, 3m incluido con más dato** — ver Nota 2026-12-06 y Gestión | 9959(1m)/4937(2m)/3595(3m) | delta_net 1m=**-0.08**, 2m=**-0.084**, 3m=**-0.05** | alta |
+| 13 | SL=mecha-del-retest en `tf=5m` SHORT | **SE DEBILITA A "SIN EVIDENCIA" hoy** (antes GANA) — no proponer mantenerlo como ganador en SHORT, vigilar 2-3 lecturas más | 3638 | delta_net=**+0.037** CI90=[-0.004,0.079] | baja (bajó desde alta) |
+| 14 | SL=mecha-del-retest en `tf=15m/29m` SHORT | sin evidencia en ninguna dirección | 1431(15m)/752(29m) | delta_net 15m=+0.002 (cruza cero), 29m=+0.076 (cruza cero, al filo) | baja |
 
 ### Entrada
 - Óptima: _pendiente_ — `entryZoneTk` sigue sin dar señal clara de
   calidad de entrada en este segmento.
 
 ### Gestión
-- **Escalera + parciales (`managed_vs_naive`)**: 1m n=16987
-  delta=**+0.114** (ayuda, pero el segmento ya se evita por E[R] neto
-  negativo); 2m n=7482 delta=**+0.089** (mismo caso); 3m n=3329
-  delta=**-0.038**; 5m n=3915 delta=**-0.02**; 15m n=1069
-  delta=**-0.15**; 29m n=566 delta=**-0.243**. Regla sin cambio:
+- **Escalera + parciales (`managed_vs_naive`)**: 1m n=18028
+  delta=**+0.113** (ayuda, pero el segmento ya se evita por E[R] neto
+  negativo); 2m n=8070 delta=**+0.092** (mismo caso); 3m n=4724
+  delta=**-0.032**; 5m n=4905 delta=**-0.021**; 15m n=1554
+  delta=**-0.129**; 29m n=797 delta=**-0.196**. Regla sin cambio:
   escalera en 1m/2m SHORT (uso teórico, ya evitados por E[R]),
   **mercado simple en 3m/5m/15m/29m SHORT**.
-- **SL de 3 capas vs SL = mecha del retest — CORREGIDO 2026-11-22**
-  (ver Nota de hoy y `buy-retest.md` para el detalle del artefacto de
-  stops de 1-3 ticks que infló la lectura vieja). Con el filtro
-  correcto (`since_change.by_tf_kind_side_min_stop`): **1m
-  delta_net=-0.086 CI90=[-0.112,-0.061] n=9185 (PIERDE)**; **2m
-  delta_net=-0.09 CI90=[-0.123,-0.052] n=4460 (PIERDE)**; **3m
-  delta_net=-0.064 CI90=[-0.107,-0.023] n=2524 (PIERDE)**; **5m
-  delta_net=+0.055 CI90=[0.004,0.106] n=2781 (GANA)**; 15m
-  delta_net=-0.016 CI90=[-0.092,0.046] n=966 (sin evidencia); 29m
-  delta_net=+0.047 CI90=[-0.05,0.133] n=528 (sin evidencia). Mismo
-  patrón que LONG: el input global pierde en el volumen grande
-  (1m/2m/3m) y gana sólo en 5m. Propuesta de acotar el alcance en
-  `experiments.json→sl-basis-retest-narrow-2026-11-22`. El `verdict`
-  mecánico sigue `flat` (mismatch PERMANENTE) — no es la razón real de
-  fondo, la evidencia real vive en `by_tf_kind_side_min_stop`.
-- **Modo sombra**: `shadow_rules` v4 no ha batido al indicador crudo
-  en 8 semanas cerradas seguidas (W40-W47) — ver `buy-retest.md` para
-  el diagnóstico (v4 incluye 1m/2m/3m, ahora perdedores netos
-  confirmados, y excluye 5m/15m/29m SHORT, que sí tienen edge neto
-  real). **Corrección: `15m/RETEST/SHORT` es `cross_instrument=
-  universal`, no `instrument-specific` como decía la nota vieja** —
-  cumple el estándar completo (FDR10 neto + universal) junto con
-  `5m/RETEST/SHORT`. Propuesta de v5 en `reviews/2026-week-47.md`.
-  Sigue en peldaño 1 (Sombra).
+- **SL de 3 capas vs SL = mecha del retest — actualizado 2026-12-06,
+  primera reversión de certificación del corte.** Con el filtro
+  correcto (`since_change.by_tf_kind_side_min_stop`, n=60043 desde el
+  cambio, el doble que el 22-11): **1m delta_net=-0.08
+  CI90=[-0.105,-0.057] n=9959 (PIERDE)**; **2m delta_net=-0.084
+  CI90=[-0.118,-0.05] n=4937 (PIERDE)**; **3m delta_net=-0.05
+  CI90=[-0.084,-0.017] n=3595 (PIERDE, confirma con más dato)**; **5m
+  delta_net=+0.037 CI90=[-0.004,0.079] n=3638 — SE DEBILITA A SIN
+  EVIDENCIA** (certificaba GANA el 22-11 con CI90=[0.004,0.106]
+  n=2781); 15m delta_net=**+0.002** CI90=[-0.049,0.05] n=1431 (sin
+  evidencia, sin cambio); 29m delta_net=**+0.076**
+  CI90=[-0.002,0.155] n=752 (al filo, sin evidencia firme). Mismo
+  patrón de fondo que LONG: el input global pierde en el volumen
+  grande (1m/2m/3m) y en SHORT ya no gana con certeza en ningún TF
+  aislado — sólo `5m-LONG` y `15m-LONG` (ver `buy-retest.md`) siguen
+  confirmando GANA hoy. **Se actualiza la propuesta de acotar el
+  alcance**: `experiments.json→sl-basis-retest-narrow-2026-11-22` pasa
+  de "5m ambos lados + 15m-LONG" a **"5m-LONG + 15m-LONG solamente"** —
+  ver `reviews/2026-week-49.md`. El `verdict` mecánico sigue `flat`
+  (mismatch PERMANENTE) — no es la razón real de fondo, la evidencia
+  real vive en `by_tf_kind_side_min_stop`.
+- **Modo sombra**: v5 (criterio NETO, `5m/SHORT` + `15m/SHORT`) lleva
+  2 de las últimas 3 semanas cerradas batiendo al indicador crudo
+  (W46=empate/false, W47=true, W48=true) — todavía no son 3 seguidas.
+  Un candidato más amplio (NETO, `5m` + `15m` AMBOS lados) sigue
+  batiendo al crudo en 12 de las últimas 13 semanas (única excepción
+  W43) y hoy certifica `survives_fdr10` neto + `cross_instrument=
+  universal` en los 4 segmentos — se documenta como candidato a
+  promoción en `reviews/2026-week-49.md` si la racha se sostiene.
+  Sigue en peldaño 1 (Sombra), sin subir todavía.
 - Objetivo / Parcial 1 / trailing: _pendiente_.
 
 ### Contextos a evitar
