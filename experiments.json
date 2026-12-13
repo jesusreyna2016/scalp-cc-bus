@@ -266,7 +266,8 @@
       "notes": [
         "2026-11-21: alta por pedido de Jesus en la revision del bus (Claude). Sin cambio en scalp_command.pine.",
         "2026-11-21 (mismo dia, cierre): investigado en reviews/2026-11-21-inv-candle1.md. Con stop minimo 0.3 ATR(1m), neto de costes, IC90 por dias: delta neto -0.273 [-0.378,-0.170] n=1136 (vela 1 PIERDE vs 3 capas). Sin filtro, el 1% de trades con mas R suma el 153% del total (stops de 1-2 ticks cobrando decenas de R); con 1 tick de deslizamiento la vela 1 pasa a negativa en todos los cortes con n>=30. Veredicto: 'Artefacto. No merece prueba en vivo.' Se agrega by_basis_min_stop a analyze.py.",
-        "2026-11-22: SEGUNDA lectura, mismo resultado con mas muestra (sl_origin_vs_layer.by_basis_min_stop.candle1): n=1099, E[R]neto 3capas=0.037 vs vela1=-0.183, delta_net=-0.22 CI90=[-0.322,-0.115] (confirma negativo, no cruza cero). Cierra como RECHAZADO, no proponer de nuevo sin evidencia nueva desde cero."
+        "2026-11-22: SEGUNDA lectura, mismo resultado con mas muestra (sl_origin_vs_layer.by_basis_min_stop.candle1): n=1099, E[R]neto 3capas=0.037 vs vela1=-0.183, delta_net=-0.22 CI90=[-0.322,-0.115] (confirma negativo, no cruza cero). Cierra como RECHAZADO, no proponer de nuevo sin evidencia nueva desde cero.",
+        "2026-12-13 (REVISION SEMANAL week-50): aclaracion para Jesus -- el alert generico de analyze.py dice 'EXPERIMENTO RECHAZADO (revertir)' pero changeDate sigue null, nunca se aplico en TradingView; el SL de INV sigue siendo 3-capas sin cambios, no hay nada que revertir en Pine. TERCERA lectura con mas muestra (sl_origin_vs_layer.by_basis_min_stop.candle1): n=1306 (de 1099), E[R]neto 3capas=0.023 vs vela1=-0.165, medianaRnet=-1.125, delta_net=-0.188 CI90=[-0.288,-0.095] (sigue confirmando negativo, no cruza cero; orig_caused_SL=274 vs orig_saved_from_SL=3). Sin cambio de recomendacion: mantener 3 capas en INV."
       ],
       "verdict": "rejected"
     },
