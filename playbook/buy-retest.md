@@ -3,7 +3,51 @@
 Señal: el precio vuelve a tocar un iFVG alcista ya formado (`kind=RETEST`, `side=LONG`).
 Prioridad 1. Lo reescribe el agente cada corrida; el histórico se acumula abajo.
 
-## Sección viva  (última revisión: 2026-11-22 · n: 76412)
+## Sección viva  (última revisión: 2026-12-13 · n: 93345)
+
+### Nota 2026-12-13 (domingo, REVISIÓN SEMANAL 2026-week-50)
+**Huérfanos saltan a 109 (venían de 68 el 2026-12-06, +41 en una semana
+vs +0-3/semana de las semanas previas) — vigilar pipeline Pine/ingest,
+todavía no se declara roto pero es el salto más grande del historial.**
+**Refinado `sl_basis_retest`/`sl-basis-retest-narrow-2026-11-22` con
+~2.5x la muestra del 2026-11-22** (`since_change.by_tf_kind_side_min_stop`,
+stop≥0.3 ATR 1m, neto, IC90 por días) — LONG: **1m delta_net=-0.151
+CI90=[-0.184,-0.114] n=9812 (PIERDE)**; **2m delta_net=-0.103
+CI90=[-0.13,-0.077] n=5670 (PIERDE)**; **3m delta_net=-0.025
+CI90=[-0.048,-0.003] n=4919 — AHORA CONFIRMADO que pierde** (antes "al
+filo" con n=2802, hoy el CI90 ya no roza cero); **5m delta_net=+0.065
+CI90=[0.04,0.09] n=4698 (GANA, mantiene)**; **15m delta_net=+0.118
+CI90=[0.064,0.171] n=1817 (GANA, mantiene)**; 29m (gate) delta_net=+0.052
+CI90=[-0.019,0.117] n=800 (sigue sin evidencia en ninguna dirección).
+Conclusión LONG sin cambio de fondo pero con más certeza: 3 capas sigue
+mejor en 1m/2m/3m (ahora los tres confirmados, no sólo dos), SL
+estructural sigue mejor en 5m/15m. Propuesta actualizada en
+`experiments.json→sl-basis-retest-narrow-2026-11-22` y
+`reviews/2026-week-50.md`; `changeDate` sigue `null`, nada cambiado en
+Pine. **Hallazgo cruzado nuevo con el Session Analyst**: a nivel de bus
+`GO` no es sólo "sin ventaja" como se venía diciendo — es el peor
+veredicto en NETO con significancia propia: `expRnet=-0.133
+CI90net=[-0.186,-0.074] n=4892` (pierde con certeza), peor que `AVOID`
+(`expRnet=-0.039 CI90net=[-0.101,0.037]`, cruza cero) y que `WAIT`
+(`expRnet=-0.065 CI90net=[-0.089,-0.041]`, pierde pero menos). En bruto
+`AVOID` (0.085 CI90=[0.025,0.159]) y `WAIT` (0.069 CI90=[0.046,0.091])
+siguen certificando positivo, como ya se sabía; lo nuevo es que en NETO
+`GO` es el que pierde con más certeza de los tres, no el que tiene
+"ninguna ventaja" simplemente. Ver Cruce con Session Analyst. **Gate**:
+`29m/RETEST/LONG` sigue `readyForLive=true`/`fullyReady=false`
+(`weeklyStable3=false`: W47✗/W48✓/W49✗, ninguna racha de 3) — y W50
+(hoy, cierra esta noche) viene también débil: n=61 WR44.3%
+E[R]neto**-0.098** PFneto0.82, segunda semana seguida por debajo del
+umbral tras W49 (WR44.8% E[R]neto-0.133 PFneto0.76); no es un patrón
+monótono (W46 WR53.7%/W48 WR54.8% fueron buenas), consistente con la
+varianza ya conocida de un TF de poco volumen, pero vigilar si W51
+también cierra débil. **Autopsia de SL de la semana (bus)**:
+`stop-en-el-minimo` (656) adelanta a `RR-bajo` (643) por primera vez en
+varias semanas — orden histórico total sigue con `RR-bajo` primero
+(16885 vs 16240 all-time), cambio de orden semanal dentro de ruido
+esperable, no se declara causa nueva. `aligned-shift-detected-2026-10-26`
+sigue sin confirmar con Jesús (ya 48 días abierto) — se re-escala otra
+vez. Detalle completo en `reviews/2026-week-50.md`.
 
 ### Nota 2026-11-22 (domingo, REVISIÓN SEMANAL 2026-week-47)
 **Corrección importante sobre el SL=mecha-del-retest aplicado desde 2026-09-26.**
@@ -805,32 +849,31 @@ que ya llegó.
 ### Veredicto global
 **Razonado en NETO de costes (CI90net, `segment_significance`) — la tabla
 de gross de abajo es solo referencia, nunca la base de una decisión.**
-1m n=19822 E[R]neto=**-0.132** CI90net=[-0.162,-0.101]
+1m n=21910 E[R]neto=**-0.133** CI90net=[-0.161,-0.105]
 `survives_fdr10=false` — **PIERDE neto, con certeza estadística**
-(p_net_le_0=1.0); 2m n=8771 E[R]neto=**-0.11** CI90net=[-0.151,-0.067]
-`survives_fdr10=false` — **PIERDE neto** (p_net_le_0=1.0); 3m n=3760
-E[R]neto=**-0.038** CI90net=[-0.076,-0.002] `survives_fdr10=false` —
-pierde neto, al filo (p_net_le_0=0.961); 5m n=4738 E[R]neto=**0.033**
-CI90net=[-0.008,0.073] `survives_fdr10=false` — sin edge neto
-confirmado (cruza cero); 15m n=1206 E[R]neto=**0.074**
-CI90net=[0.002,0.16] `survives_fdr10=false` (sí `survives_fdr10_gross`)
-— no sobrevive la corrección FDR en neto, aunque el CI90 no cruza
-cero; **29m n=515 E[R]neto=**0.227** CI90net=[0.096,0.367]
+(p_net_le_0=1.0); 2m n=10255 E[R]neto=**-0.102** CI90net=[-0.139,-0.063]
+`survives_fdr10=false` — **PIERDE neto** (p_net_le_0=1.0); 3m n=6391
+E[R]neto=**-0.006** CI90net=[-0.04,0.03] `survives_fdr10=false` —
+sin edge neto confirmado (cruza cero, p_net_le_0=0.604); 5m n=6608
+E[R]neto=**0.038** CI90net=[0.003,0.075] `survives_fdr10=false` — CI90
+no cruza cero pero no sobrevive la corrección FDR en neto; 15m n=1971
+E[R]neto=**0.075** CI90net=[0.017,0.14] `survives_fdr10=false` (sí
+`survives_fdr10_gross`) — mismo caso que 5m, positivo pero no FDR-neto;
+**29m n=844 E[R]neto=**0.175** CI90net=[0.07,0.286]
 `survives_fdr10=true`** — el ÚNICO TF LONG con edge NETO
-estadísticamente real tras FDR, y el que define el gate de ejecución
-(`gate.segment=29m/RETEST/LONG`). Gross de referencia (no decide
-nada): 1m WR44.8% E[R]=0.033 PF=1.07; 2m WR47.2% E[R]=0.036 PF=1.07;
-3m WR53.2% E[R]=0.095 PF=1.21; 5m WR51.5% E[R]=0.106 PF=1.24; 15m
-WR48.0% E[R]=0.092 PF=1.19; 29m WR53.1% E[R]=0.285 PF=1.67. `walk_forward`
-(el número que cuenta, fuera de muestra, testWeeks=[W46,W47]): el mejor
-esquema in-sample (`fixed_2R`) da trainE[R]=0.054, **OOS E[R]=0.099** —
-la OOS vuelve a superar al in-sample, buena señal de robustez
-(trainN=57852, testN=18560). **Escalera de ejecución: sigue en
-peldaño 1 (Sombra)** — `gate.readyForLive=true` en `29m/RETEST/LONG`
-(n≥100, E[R]neto>0, PF neto≥1.3, WR≥50) pero `fullyReady=false`
-(`weeklyStable3=false` — W45✓/W46✓ pero W44✗ rompe la racha de 3, falta
-cerrar W47 para la próxima lectura; `slCauseMitigated=false`); ver
-Nota 2026-11-22 y `reviews/2026-week-47.md`.
+estadísticamente real tras FDR esta semana, y el que define el gate de
+ejecución (`gate.segment=29m/RETEST/LONG`). Gross de referencia (no
+decide nada): 1m WR44.3% E[R]=0.027 PF=1.05; 2m WR47.0% E[R]=0.034
+PF=1.07; 3m WR51.7% E[R]=0.088 PF=1.19; 5m WR51.2% E[R]=0.101 PF=1.22;
+15m WR51.8% E[R]=0.117 PF=1.26; 29m WR51.4% E[R]=0.211 PF=1.47.
+**Escalera de ejecución: sigue en peldaño 1 (Sombra)** —
+`gate.readyForLive=true` en `29m/RETEST/LONG` (n≥100, E[R]neto>0, PF
+neto≥1.3, WR≥50, agregado histórico) pero `fullyReady=false`
+(`weeklyStable3=false` — W47✗ (WR47.1/PFneto1.05), W48✓ (WR54.8/PFneto1.57),
+W49✗ (WR44.8/PFneto0.76): ninguna racha de 3 cerrada; W50 (hoy, cierra
+esta noche) viene también débil, n=61 WR44.3% E[R]neto-0.098 PFneto0.82
+— segunda semana parcial seguida por debajo del umbral;
+`slCauseMitigated=false`); ver Nota 2026-12-13 y `reviews/2026-week-50.md`.
 
 ### Reglas condicionales (IF contexto ENTONCES acción)
 

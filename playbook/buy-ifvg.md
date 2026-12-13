@@ -3,7 +3,48 @@
 Señal: un FVG bajista que se invierte al alza (`kind=INV`, `side=LONG`).
 Prioridad 2 (monitoreo). Lo reescribe el agente cada corrida; el histórico se acumula abajo.
 
-## Sección viva  (última revisión: 2026-11-22 · n: 76412 bus / ver n propio abajo)
+## Sección viva  (última revisión: 2026-12-13 · n: 93345 bus / ver n propio abajo)
+
+### Nota 2026-12-13 (domingo, REVISIÓN SEMANAL 2026-week-50)
+**Contexto de bus (no específico de INV)**: `huerfanos` saltó a 109
+(+41 desde el 2026-12-06, era 68) — salto mucho más brusco que el
+crecimiento habitual de 0-3/semana; vigilar pipeline Pine/ingest, ver
+`buy-retest.md` y `reviews/2026-week-50.md` para el detalle a nivel de
+bus. `aligned-shift-detected-2026-10-26` sigue **sin confirmar con
+Jesús 7 semanas después** (desde el 2026-10-26) — pendiente preguntar
+directamente si cambió un input de sesgo/alineación, posiblemente
+junto con la aparición de BTCUSDT/ETHUSDT y `tf=29m` en el bus.
+
+**SL=vela-1 del FVG (`candle1`) — sigue RECHAZADO, nada que revertir.**
+Lectura de hoy con n mayor (1306, antes 1099): E[R]neto 3-capas=**0.023**
+vs vela1=**-0.165**, medianaRnet=**-1.125**, delta_net=**-0.188**
+CI90=[-0.288,-0.095] (no cruza cero, confirma PIERDE); `orig_caused_SL`=274
+vs `orig_saved_from_SL`=3. **Aclaración para Jesús**: la alerta
+genérica de `analyze.py` dice "EXPERIMENTO RECHAZADO (revertir)" pero
+`changeDate` de `sl-inv-fvg-candle1-2026-11-21` sigue `null` — **nunca
+se aplicó en TradingView**, no hay nada que revertir en Pine. El SL de
+INV sigue siendo 3-capas, sin cambios, y así debe quedarse.
+
+**Session Analyst cruzado, bus completo (sin split propio por INV todavía)**:
+`GO` resulta el peor veredicto en NETO (E[R]neto=**-0.133**
+CI90net=[-0.186,-0.074], n=4892, significativamente negativo — peor
+que `AVOID` E[R]neto=-0.039 CI90net=[-0.101,0.037] y `WAIT`
+E[R]neto=-0.065 CI90net=[-0.089,-0.041]), contrario a la intuición de
+que "GO" debería ser la rama fuerte. Dentro de INV/LONG específicamente
+(`by_kind_side_ci90`), **`GO` deja de certificar hoy en gross**
+(n=71, E[R]=0.197 CI90=[-0.054,0.417], cruza cero) — ya no es "la
+rama con ventaja real" que documentaban las notas de noviembre; con
+n chico esto puede revertir de nuevo, tratar como fragilidad de
+muestra, no como hallazgo firme.
+
+**Ningún TF de BUY INV certifica `survives_fdr10` neto hoy** (ver
+Veredicto global, sin cambio respecto a la semana pasada). Decaimiento:
+revisado por segmento (`decay_weekly_by_segment` W47-W50) — ningún TF
+de INV/LONG tiene n semanal ≥20 (máximo esta semana es 2m con n=2), así
+que el chequeo automático de >15pts no es aplicable con confianza;
+no se reporta como alerta. Autopsia de SL, tier, edge y aligned
+refrescados abajo con n=1044-1077 (aligned) / 1044 (tier) / 1077 (edge)
+agregados desde que existe el campo — sin cambio de orden de causas.
 
 ### Nota 2026-11-22 (domingo, REVISIÓN SEMANAL 2026-week-47)
 **Cierra la pregunta sobre SL=vela-1 del FVG en INV.** La alerta del
