@@ -696,23 +696,24 @@ peldaño 1 (Sombra).
 
 | # | SI | ENTONCES | n | efecto | confianza |
 |---|----|----------|---|--------|-----------|
-| 1 | `tf=1m` | **EVITAR — pierde neto con certeza estadística** | 16993 | E[R]neto=**-0.073** CI90net=[-0.105,-0.041] | alta |
-| 2 | `tf=2m` | **EVITAR — pierde neto con certeza estadística** | 7482 | E[R]neto=**-0.062** CI90net=[-0.096,-0.027] | alta |
-| 2b | `tf=3m` | sin edge neto confirmado — no hay base para tomar ni evitar | 3329 | E[R]neto≈**0.019** CI90net=[-0.026,0.063] | baja |
-| 3 | `tf=5m` (`survives_fdr10=true` NETO) | **TOMAR — edge neto real tras FDR, `cross_instrument=universal`** | 3916 | E[R]neto=**0.064** CI90net=[0.012,0.115] | alta |
-| 3b | `tf=15m` (`survives_fdr10=true` NETO, `cross_instrument=universal` — corrige la nota vieja que lo daba `instrument-specific`) | **TOMAR — edge neto real tras FDR** | 1069 | E[R]neto=**0.168** CI90net=[0.076,0.259] | alta |
-| 3c | `tf=29m` (`survives_fdr10=true` NETO, `instrument-specific`) | TOMAR — edge neto real, no generalizar a todos los símbolos | 566 | E[R]neto=**0.154** CI90net=[0.066,0.242] | alta la señal, moderada por instrument-specific |
-| 4 | `tier=A+` | **evitar** — WR muy bajo | 1527 | WR 23.8% E[R]=**0.063** PF=1.09 | alta |
-| 5 | `tier=B` vs `tier=C` | C sigue mejor | 10989 (B) / 12808 (C) | B E[R]=0.025 PF=1.05; C E[R]=**0.09** PF=1.2 | moderada |
-| 6 | símbolo (`cross_instrument`) | ver filas 3/3b/3c — 5m/15m universal, 29m instrument-specific | — | — | moderada |
-| 7 | `sa_verdict=AVOID` o `WAIT` (Session Analyst, RETEST) | **TOMAR con preferencia ambos, `GO` sin ventaja** | 5569 (AVOID, bus) / 36993 (WAIT, bus) | AVOID E[R]=**0.076** CI90=[0.014,0.152]; WAIT E[R]=**0.071** CI90=[0.047,0.095] | alta |
+| 1 | `tf=1m` | **EVITAR — pierde neto con certeza estadística** | 18034 | E[R]neto=**-0.065** CI90net=[-0.098,-0.033] | alta |
+| 2 | `tf=2m` | **EVITAR — pierde neto con certeza estadística** | 8299 | E[R]neto=**-0.064** CI90net=[-0.095,-0.034] | alta |
+| 2b | `tf=3m` | sin edge neto confirmado — no hay base para tomar ni evitar | 5382 | E[R]neto≈**0.004** CI90net=[-0.034,0.041] | baja |
+| 3 | `tf=5m` | **ya NO `survives_fdr10` neto esta semana** (CI90 no cruza cero pero no sobrevive FDR) — degradar de "tomar" a "sin edge confirmado tras corrección" | 5277 | E[R]neto=**0.058** CI90net=[0.014,0.1] | baja (bajó de alta) |
+| 3b | `tf=15m` (`survives_fdr10=true` NETO, `cross_instrument=universal`) | **TOMAR — edge neto real tras FDR** | 1675 | E[R]neto=**0.139** CI90net=[0.071,0.211] | alta |
+| 3c | `tf=29m` (`survives_fdr10=true` NETO, `instrument-specific`) | TOMAR — edge neto real, no generalizar a todos los símbolos | 848 | E[R]neto=**0.116** CI90net=[0.046,0.195] | alta la señal, moderada por instrument-specific |
+| 4 | `tier=A+` | **evitar** — WR muy bajo | 2500 | WR 24.2% E[R]neto=**-0.057** PFneto=0.92 | alta |
+| 5 | `tier=B` vs `tier=C` | C sigue mejor en neto | 17406 (B) / 21545 (C) | B E[R]neto=**-0.051** PFneto=0.9; C E[R]neto=**-0.001** PFneto=1.0 | moderada |
+| 6 | símbolo (`cross_instrument`) | ver filas 3b/3c — 15m universal, 29m instrument-specific; 5m ya no aplica (perdió FDR) | — | — | moderada |
+| 7 | `sa_verdict` (Session Analyst, bus completo, NETO) | **los tres veredictos pierden neto; `GO` pierde con más certeza que `AVOID`/`WAIT`** (hallazgo nuevo de hoy) | 6090 (AVOID) / 44791 (WAIT) / 4892 (GO) | AVOID E[R]neto=-0.039 (cruza cero); WAIT E[R]neto=**-0.065**; **GO E[R]neto=-0.133 CI90net=[-0.186,-0.074]** | alta para el orden GO peor |
 | 8 | subir `rr1` mínimo (candidato `sc_min_rr`) en SHORT | **cerrado `rejected_oos` desde 2026-10-09** — no reabrir sin evidencia nueva desde cero | — | ver `experiments.json` | cerrado |
-| 9 | `tf=15m/29m` + gestión con escalera/parciales | **evitar la escalera, usar mercado simple** — los dos TF siguen con `managed_vs_naive` muy negativo | 1069(15m)/566(29m) | delta: 15m=**-0.15**, 29m=**-0.243** | alta |
-| 10 | gate numérico puro | `29m/RETEST/SHORT` tiene edge neto real por su cuenta pero `gate.segment` sigue en `29m/RETEST/LONG`; `fullyReady=false` en ambos | 566 | E[R]neto=0.154 | alta el número, nula la confianza del gate completo |
-| 11 | `tf=5m` + gestión con escalera/parciales | leve negativo, usar mercado simple | 3915 | naive E[R]=0.121 vs managed E[R]=0.101, delta=**-0.02** | moderada |
-| 12 | SL=mecha-del-retest en `tf=1m/2m/3m` SHORT | **CONFIRMADO que PIERDE neto** — ver Nota 2026-11-22 y Gestión | 9185(1m)/4460(2m)/2524(3m) | delta_net 1m=**-0.086**, 2m=**-0.09**, 3m=**-0.064** | alta |
-| 13 | SL=mecha-del-retest en `tf=5m` SHORT | **CONFIRMADO que GANA neto** — mantener | 2781 | delta_net=**+0.055** CI90=[0.004,0.106] | alta |
-| 14 | SL=mecha-del-retest en `tf=15m/29m` SHORT | sin evidencia en ninguna dirección | 966(15m)/528(29m) | delta_net 15m=-0.016 (cruza cero), 29m=+0.047 (cruza cero) | baja |
+| 9 | `tf=15m/29m` + gestión con escalera/parciales | **evitar la escalera, usar mercado simple** — ambos TF siguen con `managed_vs_naive` negativo | 1675(15m)/848(29m) | delta: 15m=**-0.112**, 29m=**-0.184** | alta |
+| 10 | gate numérico puro | `29m/RETEST/SHORT` tiene edge neto real por su cuenta pero `gate.segment` sigue en `29m/RETEST/LONG`; `fullyReady=false` en ambos | 848 | E[R]neto=0.116 | alta el número, nula la confianza del gate completo |
+| 11 | `tf=5m` + gestión con escalera/parciales | leve negativo, usar mercado simple | 5276 | naive E[R]=0.112 vs managed E[R]=0.105, delta=**-0.007** | moderada |
+| 12 | SL=mecha-del-retest en `tf=1m/2m/3m` SHORT | **CONFIRMADO que PIERDE neto, 3m se suma hoy** (antes certificaba con menos muestra, hoy confirmado con el doble) — ver Nota 2026-12-13 y Gestión | 9959(1m)/5135(2m)/4138(3m) | delta_net 1m=**-0.08**, 2m=**-0.084**, 3m=**-0.043** | alta |
+| 13 | SL=mecha-del-retest en `tf=5m` SHORT | **SE DEBILITA A SIN-EVIDENCIA** (antes ganaba al filo, hoy CI90 cruza cero) — ya NO se trata como ganador confirmado | 3984 | delta_net=**+0.036** CI90=[-0.002,0.076] | baja (bajó de alta) |
+| 14 | SL=mecha-del-retest en `tf=29m` SHORT | **CONFIRMA GANAR por primera vez** (lectura única, límite inferior muy ajustado) | 801 | delta_net=**+0.076** CI90=[0.001,0.147] | moderada (primera lectura) |
+| 15 | SL=mecha-del-retest en `tf=15m` SHORT | sin evidencia en ninguna dirección | 1551 | delta_net=+0.002 (cruza cero) | baja |
 
 ### Entrada
 - Óptima: _pendiente_ — `entryZoneTk` sigue sin dar señal clara de
