@@ -120,6 +120,40 @@ def data_freshness_check():
     return {"latest_raw_commit_at": latest_dt.isoformat(), "hours_since_latest_raw_file": hours,
              "source": "filename_fallback"}
 
+def tf_silence_check(pairs):
+    """Por tf, fecha del signal mas reciente (recvDt) y dias de hueco contra el
+    tf mas fresco del bus. data_freshness_check() solo mira si ENTRO algo nuevo
+    hoy a signals/outcomes en conjunto -- un tf completo puede apagarse (toggle
+    en TradingView, o un corte del pipeline especifico de ese grafico) mientras
+    el resto del bus sigue recibiendo dato todos los dias, y eso no dispara nada
+    ahi. No decide si el apagado es intencional (ej. Jesus pudo desactivar tf=1m
+    tras la regla EVITAR del playbook) o un fallo real -- eso lo narra el agente
+    LLM; esto solo mide el hueco por tf para que no se pierda en silencio.
+    2026-12-20: restaurado por segunda vez tras perderse de nuevo en una rama que
+    nunca se mergeo a main (se agrego el 2026-12-06 commit 0a010a87, se restauro
+    el 2026-12-13 en la rama practical-edison-cglveu que tampoco llego a main,
+    y por eso habia desaparecido otra vez de este archivo)."""
+    last_seen, total_n = {}, defaultdict(int)
+    for r in pairs:
+        tf = r.get("tf")
+        d = r.get("recvDt")
+        if tf is None:
+            continue
+        total_n[tf] += 1
+        if d is not None and (tf not in last_seen or d > last_seen[tf]):
+            last_seen[tf] = d
+    if not last_seen:
+        return {}
+    newest_overall = max(last_seen.values())
+    out = {}
+    for tf, d in last_seen.items():
+        out[f"{tf}m"] = {
+            "lastSignalDate": d.date().isoformat(),
+            "gapDaysVsFreshestTf": (newest_overall.date() - d.date()).days,
+            "totalN": total_n[tf],
+        }
+    return out
+
 def segment_n_regression_check(rep, prev_state):
     """Como file_integrity_check pero a nivel de AGREGADO, no de archivo crudo:
     vigila si el n de un segmento (by_tf_kind_side, by_kindside_aligned, o una
@@ -896,14 +930,33 @@ def session_analyst_cross(pairs, sa_base):
 # agente cambie el criterio en una revision semanal, actualiza esta
 # constante (no la recalcules a mano fuera de aqui).
 SHADOW_RULES_V1 = {
-    "version": 5,
-    "definedAt": "2026-11-22",
+    "version": 6,
+    "definedAt": "2026-12-20",
     "criteria": {
         "kind": ["RETEST"],
-        "tf_side": ["5/SHORT", "15/SHORT"],
+        "tf_side": ["15/LONG", "15/SHORT"],
         "excludeSaVerdict": [],
     },
     "rationale": (
+        "REVISION SEMANAL 2026-12-20 (v5->v6): se retira v5 por el mismo estandar que retiro "
+        "v4 -- shadow_weekly.shadow_beats_raw=false 3 semanas cerradas seguidas (W49 empate/"
+        "no-bate, W50 pierde, W51 pierde por el margen mas grande de las tres). Se promueve "
+        "15/LONG+15/SHORT (en vez del shadow_rules_net_candidate completo de esta semana, que "
+        "incluye lo mismo hoy pero SE REDEFINE SOLO cada corrida segun quien sobrevive FDR10 "
+        "en ese momento -- no es una regla fija probada hacia adelante, promoverla tal cual "
+        "arrastraria ese sesgo de seleccion). 15/LONG y 15/SHORT llevan semanas sobreviviendo "
+        "segment_significance NETO de forma estable (ya aparecian los dos en la tabla FDR10 "
+        "de reviews/2026-week-48.md: LONG E[R]neto=0.087 CI90=[0.027,0.156] n=1635, SHORT "
+        "E[R]neto=0.155 CI90=[0.079,0.238] n=1386) y hoy (2026-12-20) ambos siguen "
+        "survives_fdr10=true neto + cross_instrument=universal (LONG CI90net=[0.023,0.147] "
+        "n=2131 spread=0.296; SHORT CI90net=[0.076,0.21] n=1756 spread=0.257) -- mismo filtro "
+        "de instrument-specific que excluyo 29m/LONG y 29m/SHORT de v1-v5 (ambos siguen "
+        "instrument-specific hoy, spread 0.527/0.54). Vigilar 3 semanas cerradas de "
+        "shadow_weekly con esta definicion fija antes de dar a v6 por buena; si vuelve a "
+        "perder 3 seguidas, no reemplazar por el candidato net completo sin antes congelarlo "
+        "el mismo numero de semanas que se le exige a cualquier otro candidato. Ver "
+        "reviews/2026-week-51.md para el detalle completo. "
+        "Historia v5 (pre-reemplazo, mantenida para trazabilidad): "
         "REVISION SEMANAL 2026-11-22 (v4->v5): se reemplaza el criterio completo. v4 (FDR10 "
         "bruto) incluia 1/2/3 LONG+SHORT; con significancia NETA de costes (agregada desde "
         "2026-11-14) esos mismos segmentos resultaron PERDEDORES NETOS ciertos (1m/2m, "
@@ -1624,6 +1677,14 @@ def material_alerts(rep, prev_state=None):
                  f"({hrs}h, fuente={fresh.get('source')}). Puede ser fin de semana/feriado (ver calendar.json) o "
                  f"un corte real de la cadena TradingView->Netlify->git -- confirmar contra el bus hermano "
                  f"(session-analyst-bus) antes de escalar a Jesus.")
+    tfs = rep.get("tf_silence", {}) or {}
+    for tf_label, v in sorted(tfs.items()):
+        if v.get("totalN", 0) >= 500 and v.get("gapDaysVsFreshestTf", 0) >= 5:
+            a.append(f"PIPELINE: tf={tf_label} sin ningun signal nuevo desde {v.get('lastSignalDate')} "
+                     f"({v['gapDaysVsFreshestTf']} dias de hueco vs el tf mas fresco del bus; "
+                     f"{v.get('totalN')} pares historicos en este tf). Confirmar con Jesus si apago este tf "
+                     f"a proposito en TradingView (ej. tras una regla EVITAR del playbook) o si es un corte "
+                     f"del pipeline especifico de ese grafico.")
     orph = t["orphan_outcomes"]
     prev_orph = (prev_state or {}).get("totals", {}).get("orphan_outcomes", orph)
     resolved = max(1, t.get("pairs_resolved", 0) + orph)
@@ -1967,6 +2028,7 @@ def main():
         "rr1_threshold_cut_oos": rr1_threshold_cut_oos(pairs),
         "sigid_integrity": sigid_collision_report(),
         "data_freshness": data_freshness_check(),
+        "tf_silence": tf_silence_check(pairs),
     }
     sa = sa_context()
     report["session_analyst"] = sa

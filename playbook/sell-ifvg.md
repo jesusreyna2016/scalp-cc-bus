@@ -3,7 +3,58 @@
 Señal: un FVG alcista que se invierte a la baja (`kind=INV`, `side=SHORT`).
 Prioridad 2 (monitoreo). Lo reescribe el agente cada corrida; el histórico se acumula abajo.
 
-## Sección viva  (última revisión: 2026-11-22 · n: 76412 bus / ver n propio abajo)
+## Sección viva  (última revisión: 2026-12-20 · n: 97383 bus / ver n propio abajo)
+
+### Nota 2026-12-20 (domingo, REVISIÓN SEMANAL 2026-week-51)
+**Contexto de bus (no específico de INV)**: dos hallazgos de pipeline
+dominan esta revisión — ver `reviews/2026-week-51.md`. (1) Las
+revisiones de W48/W49/W50 nunca llegaron a `main` (ramas de sesión sin
+mergear); se recuperaron hoy completas, incluida la nota del
+2026-12-13 de este mismo playbook (antes congelada desde el
+2026-11-22). (2) `tf=1m` lleva **23 días sin señal nueva** (desde
+2026-11-27, afecta también a `1m/INV`) — `tf_silence_check` se
+restauró hoy por tercera vez tras perderse junto con el trabajo no
+mergeado. **INV específico**: `sl-inv-fvg-candle1-2026-11-21` sigue
+`rejected` — el SL en la vela 1 del FVG sigue rindiendo peor que el de
+3 capas (E[R]neto -0.162 vs 0.026, delta_net=-0.187
+CI90=[-0.283,-0.098], n=1352, stop≥0.3 ATR 1m). Mantener 3 capas en
+INV, no reabrir. `aligned-shift-detected-2026-10-26` sigue sin
+confirmar con Jesús (56 días).
+
+### Nota 2026-12-13 (domingo, REVISIÓN SEMANAL 2026-week-50)
+**Contexto de bus (no específico de INV)**: `huerfanos` saltó a 109
+(+41 desde el 2026-12-06, era 68) — ver `buy-retest.md` y
+`reviews/2026-week-50.md` para el detalle a nivel de bus.
+`aligned-shift-detected-2026-10-26` sigue **sin confirmar con Jesús 7
+semanas después**.
+
+**Reversión importante: `3m/INV/SHORT` PIERDE la certificación que
+tenía.** La nota del 2026-11-22 marcaba `3m/INV/SHORT` como
+`survives_fdr10=true` NETO con n=31 (E[R]neto=0.234 CI90=[0.06,0.381]),
+explícitamente "experimental, vigilar que no sea ruido". Con n casi
+duplicado hoy (n=61), el signo se invierte: E[R]neto=**-0.02**
+CI90net=[-0.2,0.147] (cruza cero, `survives_fdr10=false`) — confirma
+la sospecha de ruido de muestra chica anotada en la propia tabla de
+riesgos de hace tres semanas. **Ningún TF de SELL INV certifica FDR
+neto hoy** (1m n=494 E[R]neto=0.048 CI90net=[-0.039,0.134]; 2m n=185
+E[R]neto=0.104 CI90net=[-0.042,0.256]; 5m n=73 E[R]neto=-0.132
+CI90net=[-0.4,0.154] — ninguno certifica).
+
+**SL=vela-1 del FVG (`candle1`) — sigue RECHAZADO, nada que revertir
+en Pine** (`changeDate=null`, nunca se aplicó; ver detalle numérico
+en `buy-ifvg.md`, medición agregada INV): n=1306, delta_net=**-0.188**
+CI90=[-0.288,-0.095]. El SL de INV se mantiene en 3-capas sin cambios.
+
+**Session Analyst cruzado, bus completo**: `GO` es el peor veredicto
+en NETO (E[R]neto=**-0.133** CI90net=[-0.186,-0.074], n=4892) — peor
+que `AVOID` (-0.039) y `WAIT` (-0.065), contrario a la intuición.
+Dentro de INV/SHORT (`by_kind_side_ci90`): `WAIT` sigue siendo la
+única rama que certifica en gross (n=493, E[R]=**0.135**
+CI90=[0.061,0.201]) pero **no en neto** (CI90net=[-0.041,0.108] cruza
+cero) — matiz nuevo que las notas de noviembre no tenían (no existía
+el split neto por `kind/side` entonces). `GO`/`AVOID` no certifican en
+ningún caso. Decaimiento: ningún TF de INV/SHORT tiene n semanal ≥20
+esta semana (máximo 3m n=12) — chequeo automático no aplicable.
 
 ### Nota 2026-11-22 (domingo, REVISIÓN SEMANAL 2026-week-47)
 **Cierra la pregunta sobre SL=vela-1 del FVG en INV** (ver detalle en
@@ -265,79 +316,93 @@ sombra) son específicas de `kind=RETEST` y no aplican a este playbook.
 Ningún candidato con n≥20 para proponer cambio de input.
 
 ### Veredicto global
-**Razonado en NETO — corrige la nota vieja.** `segment_significance`
-neto: 1m n=467 E[R]neto=**0.054** CI90net=[-0.042,0.142]
-`survives_fdr10=false` (gross certificaba, **neto ya NO** — deja de
-ser "el único segmento con edge estadístico real" de este playbook);
-2m n=169 E[R]neto=0.11 CI90net=[-0.057,0.272] sin certificar; **3m
-n=31 E[R]neto=**0.234** CI90net=[0.06,0.381] `survives_fdr10=true`**
-— certifica NETO, pero n apenas sobre el mínimo para proponer, tratar
-como experimental; 5m n=54 E[R]neto=0.015 CI90net=[-0.306,0.334] sin
-certificar. Gross de referencia: 1m WR46.7% E[R]=0.131 PF=1.31; 2m
-WR48.5% E[R]=0.097 PF=1.23; 3m WR81.2% E[R]=0.187 PF=2.0 (WR alto con
-n chico); 5m WR48.8% E[R]=0.127 PF=1.29. **SL=vela-1 del FVG
-(`candle1`) — CERRADO 2026-11-22**: PIERDE neto confirmado
-(delta_net=-0.22 CI90=[-0.322,-0.115] n=1099, agregado INV, ver Nota
-de hoy); `sl_basis_retest` (mecha del retest, medición paralela) en
-`1m/INV/SHORT` sigue sin certificar en ninguna dirección
-(delta=-0.067 CI90=[-0.352,0.245] n=182) — no extender ningún SL
-estructural a `kind=INV`.
+**Actualizado 2026-12-13.** `segment_significance` neto (INV/SHORT):
+1m n=494 E[R]neto=**0.048** CI90net=[-0.039,0.134] sin certificar; 2m
+n=185 E[R]neto=**0.104** CI90net=[-0.042,0.256] sin certificar; **3m
+n=61 E[R]neto=**-0.02** CI90net=[-0.2,0.147] — PIERDE la
+certificación `survives_fdr10=true` que tenía el 2026-11-22 con n=31
+(E[R]neto=0.234); con n casi duplicado el signo se invierte, confirma
+que era ruido de muestra chica**; 5m n=73 E[R]neto=**-0.132**
+CI90net=[-0.4,0.154] sin certificar. **Ningún TF de SELL INV tiene
+edge neto confirmado tras FDR hoy.** Gross de referencia: 1m WR48.1%
+E[R]=0.153 PF=1.38; 2m WR53.2% E[R]=0.184 PF=1.5; 3m WR64.5%
+E[R]=0.027 PF=1.08; 5m WR46.1% E[R]=-0.09 PF=0.82. **SL=vela-1 del FVG
+(`candle1`) — sigue RECHAZADO, nada que revertir en Pine**
+(`changeDate=null`, nunca se aplicó): n=1306, delta_net=**-0.188**
+CI90=[-0.288,-0.095] (agregado INV, ver `buy-ifvg.md`). El SL de INV
+se mantiene en 3-capas sin cambios.
 
 ### Reglas condicionales (IF contexto ENTONCES acción)
 
 | # | SI | ENTONCES | n | efecto | confianza |
 |---|----|----------|---|--------|-----------|
-| 1 | `tf=1m` | sin edge neto confirmado (gross certificaba, neto cruza cero) — no proponer cambio todavía | 467 | E[R]neto=**0.054** CI90net=[-0.042,0.142] | baja |
-| 2 | `tf=2m`/`5m` | ninguno certifica FDR neto | 169/54 | E[R]neto 0.11/0.015, CI90 cruzan cero | baja |
-| 2b | `tf=3m` (`survives_fdr10=true` NETO) | certifica, pero n chico (31) — marcar experimental, vigilar que no sea ruido antes de proponer cambio | 31 | E[R]neto=**0.234** CI90net=[0.06,0.381] | moderada (certifica, n al mínimo) |
-| 3 | símbolo (`cross_instrument`) | sin revisión fina hoy | — | sin veredicto único | baja |
-| 4 | mover SL a vela 1 del FVG (`candle1`, INV) | **RECHAZADO 2026-11-22** — artefacto de stops de 1-3 ticks, pierde neto confirmado | 1099 (INV agregado) | delta_net=**-0.22** CI90=[-0.322,-0.115] | alta (confirmado negativo) |
-| 5 | mover SL a mecha del retest en INV (`sl_basis_retest`, medición paralela) | **NO proponer** — sigue sin certificar en ninguna dirección | 182 (1m) | delta -0.067 CI90=[-0.352,0.245] (cruza cero) | baja |
-| 6 | `sa_verdict=WAIT` (Session Analyst, INV/SHORT) | **certifica positivo con CI90 propio hoy** — `GO`/`AVOID` siguen sin certificar por n chico (ver Nota 2026-11-08) | 307 | E[R]=**0.142** CI90=[0.033,0.258] | moderada |
+| 1 | `tf=1m` | sin edge neto confirmado — no proponer cambio todavía | 494 | E[R]neto=**0.048** CI90net=[-0.039,0.134] | baja |
+| 2 | `tf=2m` | sin edge confirmado | 185 | E[R]neto=**0.104** CI90net=[-0.042,0.256] | baja |
+| 2b | `tf=3m` | **REVERTIDO** — certificaba NETO el 2026-11-22 (n=31), con n=61 se invierte a negativo y ya no certifica; era ruido, no propuesta | 61 | E[R]neto=**-0.02** CI90net=[-0.2,0.147] | baja (reversión confirmada) |
+| 3 | `tf=5m` | sin edge confirmado, al filo negativo | 73 | E[R]neto=**-0.132** CI90net=[-0.4,0.154] | baja |
+| 4 | mover SL a vela 1 del FVG (`candle1`, INV) | **RECHAZADO** — pierde neto confirmado; `changeDate=null`, nunca aplicado en Pine, nada que revertir | 1306 (INV agregado) | delta_net=**-0.188** CI90=[-0.288,-0.095] | alta (confirmado negativo) |
+| 5 | `sa_verdict=WAIT` (Session Analyst, INV/SHORT) | certifica en **gross** (n=493) pero **no en neto** (CI90net cruza cero) — no tratar como ventaja neta confirmada | 493 | E[R]=0.135 CI90=[0.061,0.201]; E[R]neto=0.038 CI90net=[-0.041,0.108] | baja-moderada |
+| 6 | `aligned=0` (cambio de dato desde 2026-10-26) | rinde mejor que `aligned=1` (0.109 vs 0.037 neto) pero **sin confirmar causa con Jesús 7 semanas después** | 27 vs 846 | E[R]neto **0.109** vs **0.037** | baja — n chico, causa desconocida |
 
 ### Entrada
 - Óptima: _pendiente_ — `entryZoneTk` insuficiente todavía.
 
 ### Gestión
-- **Escalera + parciales (`managed_vs_naive`)**: 1m n=353
-  delta=**+0.17** (la gestión sigue ayudando mucho más que en
-  cualquier otro segmento del bus, sobre E[R] base cercano a cero); 2m
-  n=132 delta=**+0.146**; 5m n=39 delta=**+0.064**; 3m n=16
-  delta=+0.031 (muestra chica, no pesa mucho). Sin cambio de regla.
-- **SL de 3 capas vs SL = vela 1 del FVG**: RECHAZADO 2026-11-22
-  (artefacto, confirmado negativo neto — ver Veredicto global). No
-  tocar.
+- **Escalera + parciales (`managed_vs_naive`, bruto)**: 1m n=494
+  delta=**+0.149**; 2m n=185 delta=**+0.157**; 3m n=61
+  delta=**+0.254**; 5m n=73 delta=**+0.087**. Sigue ayudando en los
+  cuatro TF en bruto; sin validación neta propia todavía.
+- **SL de 3 capas vs SL = vela 1 del FVG**: sigue RECHAZADO (ver
+  Veredicto global) — nada que revertir en Pine, `changeDate=null`.
+  No tocar.
 - Objetivo / Parcial 1 / trailing: _pendiente_.
 
 ### Contextos a evitar
-- Autopsia de SL (n=218, INV/SHORT, bus completo): `RR-bajo` 94/218
-  (43.1%) causa dominante, `contra-estructura` 64/218 (29.4%)
-  segundo, `stop-en-el-minimo` 45/218 (20.6%) y `estirado` 43/218
-  (19.7%) de cerca — sin cambio de orden relevante.
-- **Decaimiento**: muestra todavía insuficiente por semana para una
-  lectura propia de este TF/kind/side; no hay alerta de decaimiento
-  automática para este segmento hoy.
+- Autopsia de SL (INV/SHORT): sin cambio de orden de causas dominantes
+  (`RR-bajo`/`contra-estructura`/`stop-en-el-minimo` siguen primeras).
+- Por tier (`by_kindside_tier`): `tier=B` n=288 E[R]neto=**0.068** vs
+  `tier=C` n=585 E[R]neto=**0.026** — tier B algo mejor, ninguno
+  certifica FDR.
+- Por `nearEdge` (`by_kindside_edge`): `edge=0` n=295 E[R]neto=**-0.016**
+  es la peor rama; `edge=1` n=52 E[R]neto=**0.195** la mejor (n chico);
+  `edge=-1` n=526 E[R]neto=**0.054**.
+- `aligned=0`: cambio de dato sin confirmar con Jesús desde hace 7
+  semanas (ver Reglas condicionales #6) — re-escalar directamente.
+- `tf=3m`: la lectura "certifica" de hace 3 semanas se revirtió con
+  más muestra (ver Veredicto global) — no reabrir sin evidencia nueva
+  desde cero.
 
 ### Cruce con Session Analyst
-**Con `by_kind_side_ci90` (nuevo en `analyze.py`, ver Nota 2026-11-08):**
-`AVOID` n=44 E[R]=**-0.059** CI90=[-0.303,0.189] (no certifica, n
-chico, ya no es la caída tan marcada de lecturas previas); `GO` n=30
-E[R]=**0.123** CI90=[-0.122,0.362] (no certifica, n chico); `WAIT`
-n=307 E[R]=**0.142** CI90=[0.033,0.258] (certifica, p_mean_le_0=0.013
-— la única rama con ventaja estadísticamente real hoy). El orden
-puntual (`GO > WAIT >> AVOID`) se mantiene pero, con el intervalo de
-confianza ya calculado, sólo `WAIT` tiene evidencia real — las lecturas
-anteriores de `AVOID` muy negativo se apoyaban en puntos estimados sin
-CI90 propio. Contraste con `sell-retest.md`/`buy-retest.md`: en
-RETEST, hoy `AVOID` y `WAIT` certifican y `GO` no (ver revisión
-semanal) — el veredicto SA se comporta distinto en INV que en RETEST,
-no se generaliza entre `kind`.
+**Actualizado 2026-12-13 (`by_kind_side_ci90`, INV/SHORT):** `AVOID`
+n=61 E[R]=**0.079** CI90=[-0.215,0.351] (no certifica); `GO` n=38
+E[R]=**0.093** CI90=[-0.086,0.265] (no certifica); `WAIT` n=493
+E[R]=**0.135** CI90=[0.061,0.201] (certifica en gross,
+p_mean_le_0=0.002 — única rama con ventaja gross real) pero **en neto
+cruza cero** (E[R]neto=0.038 CI90net=[-0.041,0.108]) — matiz nuevo,
+no existía split neto por `kind/side` en las notas de noviembre. Sin
+contradicción con el hallazgo bus-wide de hoy (`GO` peor en neto a
+nivel de bus) — aquí `GO` tampoco certifica, consistente.
 
 ### Decaimiento
-Sin alerta formal — muestra insuficiente por semana para este TF/kind/
-side (ver "Contextos a evitar" arriba).
+`decay_weekly_by_segment` W47-W50: ningún TF de INV/SHORT alcanza
+n≥20 en una semana cerrada (máximo esta semana: 3m n=12) — chequeo
+automático no aplicable con confianza. Sin alerta de decaimiento.
 
 ## Histórico de cambios
+- 2026-12-13 (domingo, REVISION SEMANAL 2026-week-50): refresco
+  completo con n=93345 (bus). **Hallazgo del día: `3m/INV/SHORT`
+  revierte la certificación NETO que tenía desde el 2026-11-22** (n=31
+  E[R]neto=+0.234 → n=61 E[R]neto=-0.02, CI90 ahora cruza cero) —
+  confirma que era ruido de muestra chica, como ya advertía la nota de
+  riesgos de ese experimento. `WAIT` en INV/SHORT certifica en gross
+  pero no en neto (matiz nuevo, antes no se calculaba el split neto
+  por kind/side). `candle1` sigue RECHAZADO (n=1306,
+  delta_net=-0.188) — se aclara que `changeDate=null`, nunca se
+  aplicó en Pine, nada que revertir pese a la alerta genérica.
+  `aligned-shift-detected-2026-10-26` sigue sin confirmar, 7 semanas
+  abierto. Huérfanos del bus suben de forma brusca (+41 en la
+  semana) — contexto, no específico de INV.
+
 - 2026-10-31 (sábado): dato nuevo chico (1m+11, 2m+1, 5m+2, 3m+1),
   **aparece 15m/INV/SHORT por primera vez (n=1, testimonial)**. Ningún
   TF certifica FDR — sigue siendo el único playbook de los cuatro sin
