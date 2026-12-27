@@ -1,0 +1,42 @@
+name: Auto-PR agent session branches
+
+# Por que existe este workflow (2026-12-27): el agente de aprendizaje Scalp CC
+# corre una vez por semana y cada corrida arranca en una rama de sesion nueva
+# (claude/<slug>). Durante 5+ semanas (W48-W51) nadie abrio nunca un PR para
+# esas ramas, asi que quedaron huerfanas y `main` -- y el dashboard que lee de
+# el -- se quedo congelado mientras el agente si hacia el trabajo cada semana.
+# Este workflow no mergea nada solo: abre (o deja ya abierto) un PR hacia
+# `main` en cuanto se empuja una rama `claude/**`, para que el trabajo quede
+# siempre visible y Jesus decida cuando mergearlo. Ver reviews/2026-week-52.md
+# hallazgo 1 para el detalle completo.
+
+on:
+  push:
+    branches:
+      - "claude/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  open-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Open PR to main if one doesn't exist yet
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          existing=$(gh pr list --base main --head "$BRANCH" --state open --json number --jq 'length')
+          if [ "$existing" -gt 0 ]; then
+            echo "PR already open for $BRANCH, nothing to do."
+            exit 0
+          fi
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "agent: $BRANCH" \
+            --body "Rama de sesion del agente de aprendizaje, abierta automaticamente por este workflow para que no quede huerfana. Revisar y mergear cuando corresponda."
