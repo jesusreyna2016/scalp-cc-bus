@@ -51,6 +51,12 @@ En cada corrida:
 Si hay < 5 pares resueltos (excl. `TEST-`): sólo corre `analyze.py`, commitea
 `state.json`, y para. Nada más que hacer.
 
+## TF apagados a propósito
+
+**1m: apagado por Jesús en TradingView desde el 2026-11-27** (confirmado el 2026-12-27). El silencio de `tf=1m`
+no es un fallo del pipeline: no lo reportes ni vuelvas a preguntarlo. Los pares históricos de 1m siguen contando
+en el informe. La lista vive en `TF_OFF_ON_PURPOSE` (`analyze.py`); los demás TF se siguen vigilando.
+
 ## Universo de señales
 
 `kind` × `side`: **BUY RETEST** / **SELL RETEST** (prioridad 1) · BUY INV / SELL INV

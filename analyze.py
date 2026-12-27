@@ -120,6 +120,10 @@ def data_freshness_check():
     return {"latest_raw_commit_at": latest_dt.isoformat(), "hours_since_latest_raw_file": hours,
              "source": "filename_fallback"}
 
+# TF que Jesus apago A PROPOSITO en TradingView: su silencio no es un fallo del
+# pipeline y no genera alerta. Si vuelve a encender uno, quitarlo de aqui.
+TF_OFF_ON_PURPOSE = {"1m": "2026-11-27"}  # confirmado por Jesus el 2026-12-27
+
 def tf_silence_check(pairs):
     """Por tf, fecha del signal mas reciente (recvDt) y dias de hueco contra el
     tf mas fresco del bus. data_freshness_check() solo mira si ENTRO algo nuevo
@@ -1679,6 +1683,8 @@ def material_alerts(rep, prev_state=None):
                  f"(session-analyst-bus) antes de escalar a Jesus.")
     tfs = rep.get("tf_silence", {}) or {}
     for tf_label, v in sorted(tfs.items()):
+        if tf_label in TF_OFF_ON_PURPOSE:
+            continue
         if v.get("totalN", 0) >= 500 and v.get("gapDaysVsFreshestTf", 0) >= 5:
             a.append(f"PIPELINE: tf={tf_label} sin ningun signal nuevo desde {v.get('lastSignalDate')} "
                      f"({v['gapDaysVsFreshestTf']} dias de hueco vs el tf mas fresco del bus; "
